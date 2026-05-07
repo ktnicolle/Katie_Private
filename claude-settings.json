@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(yarn *)",
+      "Bash(node *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(mkdir *)",
+      "Bash(cp *)",
+      "Bash(mv *)",
+      "Bash(rm *)",
+      "Bash(find *)",
+      "Bash(grep *)",
+      "Bash(which *)",
+      "Bash(echo *)",
+      "Bash(cd *)",
+      "Bash(pwd)",
+      "Bash(ssh *)",
+      "Bash(gh *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DEV_DIR=\"F:/Dev\"; [ \"$(uname)\" = \"Darwin\" ] && DEV_DIR=\"$HOME/Dev\"; for d in \"$DEV_DIR\"/*/; do [ -d \"$d/.git\" ] && (cd \"$d\" && git pull --ff-only 2>/dev/null); done",
+            "timeout": 120,
+            "statusMessage": "Pulling all repos..."
+          }
+        ]
+      }
+    ]
+  }
+}
